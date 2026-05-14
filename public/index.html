@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FireVue Dashboard - Real-time Fire Safety Monitoring</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <h1>🔥 FireVue Dashboard</h1>
+                    <p class="subtitle">Real-time Fire Safety Monitoring System</p>
+                </div>
+                <div class="header-stats">
+                    <div class="stat-item">
+                        <span class="label">Connected Clients:</span>
+                        <span id="connectionCount" class="value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="label">Active Alerts:</span>
+                        <span id="alertCount" class="value alert-badge">0</span>
+                    </div>
+                    <div class="stat-item connection-indicator">
+                        <span id="connectionStatus" class="status-dot connected"></span>
+                        <span class="label">Connection Status</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Alert Panel -->
+        <section class="alerts-section" id="alertsSection">
+            <div class="alerts-header">
+                <h2>🚨 Active Alerts</h2>
+                <button class="btn-clear" id="clearAlertsBtn" onclick="clearAllAlerts()">Clear All</button>
+            </div>
+            <div class="alerts-container" id="alertsContainer">
+                <div class="no-alerts">✓ All systems operating normally</div>
+            </div>
+        </section>
+
+        <!-- Main Dashboard Grid -->
+        <section class="dashboard">
+            <!-- Status Systems -->
+            <div class="system-card" id="cloudGatewayCard">
+                <div class="card-header">☁️ Cloud Gateway</div>
+                <div class="card-content">
+                    <div class="status-item">
+                        <span class="label">Status:</span>
+                        <span class="status-value" id="cloudGatewayStatus">Active</span>
+                    </div>
+                    <div class="last-updated" id="cloudGatewayUpdated">Just now</div>
+                </div>
+            </div>
+
+            <div class="system-card" id="fireAlarmCard">
+                <div class="card-header">🔔 Fire Alarm Panel</div>
+                <div class="card-content">
+                    <div class="status-item">
+                        <span class="label">Status:</span>
+                        <span class="status-value" id="fireAlarmStatus">Working</span>
+                    </div>
+                    <div class="last-updated" id="fireAlarmUpdated">Just now</div>
+                </div>
+            </div>
+
+            <div class="system-card" id="fireFightingCard">
+                <div class="card-header">🚒 Fire Fighting System</div>
+                <div class="card-content">
+                    <div class="status-item">
+                        <span class="label">Status:</span>
+                        <span class="status-value" id="fireFightingStatus">Working</span>
+                    </div>
+                    <div class="last-updated" id="fireFightingUpdated">Just now</div>
+                </div>
+            </div>
+
+            <!-- Fire Hydrant Section -->
+            <div class="system-card full-width" id="fireHydrantCard">
+                <div class="card-header">💧 Fire Hydrant System</div>
+                <div class="card-content grid-2x2">
+                    <div class="sub-item">
+                        <span class="label">Main Pump:</span>
+                        <span class="status-value" id="mainPumpStatus">Running</span>
+                        <span class="power-status" id="mainPumpPower">🟢 ON</span>
+                    </div>
+                    <div class="sub-item">
+                        <span class="label">Standby Pump:</span>
+                        <span class="status-value" id="standbyPumpStatus">Stopped</span>
+                        <span class="power-status" id="standbyPumpPower">🔴 OFF</span>
+                    </div>
+                    <div class="sub-item">
+                        <span class="label">Jockey Pump:</span>
+                        <span class="status-value" id="jockeyPumpStatus">Running</span>
+                        <span class="power-status" id="jockeyPumpPower">🟢 ON</span>
+                    </div>
+                    <div class="sub-item">
+                        <span class="label">Booster Pump:</span>
+                        <span class="status-value" id="boosterPumpStatus">Running</span>
+                        <span class="power-status" id="boosterPumpPower">🟢 ON</span>
+                    </div>
+                    <div class="sub-item">
+                        <span class="label">Riser Pressure:</span>
+                        <span class="status-value" id="riserPressure">Healthy</span>
+                    </div>
+                    <div class="sub-item">
+                        <span class="label">Diesel Tank:</span>
+                        <span class="status-value" id="dieselTankLevel">Healthy</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fire Water Tank -->
+            <div class="system-card" id="waterTankCard">
+                <div class="card-header">🏊 Fire Water Tank</div>
+                <div class="card-content">
+                    <div class="status-item">
+                        <span class="label">Main Tank:</span>
+                        <span class="status-value" id="mainTankStatus">Healthy</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="label">Overhead Tank:</span>
+                        <span class="status-value" id="overheadTankStatus">Healthy</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fire Sprinkler -->
+            <div class="system-card" id="sprinklerCard">
+                <div class="card-header">🚿 Fire Sprinkler</div>
+                <div class="card-content">
+                    <div class="status-item">
+                        <span class="label">Main Pump:</span>
+                        <span class="status-value" id="sprinklerPumpStatus">Running</span>
+                        <span class="power-status" id="sprinklerPumpPower">🟢 ON</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="label">Riser Pressure:</span>
+                        <span class="status-value" id="sprinklerRiserPressure">Healthy</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fire Detection -->
+            <div class="system-card" id="detectionCard">
+                <div class="card-header">🔍 Fire Detection</div>
+                <div class="card-content">
+                    <div class="status-item">
+                        <span class="label">Operation:</span>
+                        <span class="status-value" id="detectionStatus">ON</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="label">Control Panel:</span>
+                        <span class="status-value" id="detectionPanelStatus">Working</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="label">Battery:</span>
+                        <span class="status-value" id="detectionBatteryStatus">HEALTHY</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Manual Call Points -->
+            <div class="system-card" id="callPointsCard">
+                <div class="card-header">🔴 Manual Call Points</div>
+                <div class="card-content">
+                    <div class="status-item">
+                        <span class="label">Status:</span>
+                        <span class="status-value" id="callPointsStatus">ON</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Public Address -->
+            <div class="system-card" id="paSystemCard">
+                <div class="card-header">📢 Public Address System</div>
+                <div class="card-content">
+                    <div class="status-item">
+                        <span class="label">Status:</span>
+                        <span class="status-value" id="paSystemStatus">Working</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Air Pressurization -->
+            <div class="system-card" id="pressurizationCard">
+                <div class="card-header">💨 Air Pressurization</div>
+                <div class="card-content">
+                    <div class="status-item">
+                        <span class="label">Staircase Fan:</span>
+                        <span class="status-value" id="staircaseFanStatus">Running</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="label">Lift Lobby Fan:</span>
+                        <span class="status-value" id="liftLobbyFanStatus">Running</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Supply & Exhaust Fan -->
+            <div class="system-card" id="exhaustFanCard">
+                <div class="card-header">🌬️ Supply & Exhaust Fan</div>
+                <div class="card-content">
+                    <div class="status-item">
+                        <span class="label">Basement Fan:</span>
+                        <span class="status-value" id="basementFanStatus">Running</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>FireVue Dashboard v1.0.0 | Last Updated: <span id="lastUpdate">-</span></p>
+            <p>Demo Mode Status: <span id="demoModeIndicator">-</span></p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>
